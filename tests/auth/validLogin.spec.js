@@ -3,6 +3,8 @@ const {
     expect
 } = require('../../fixtures/baseFixture');
 
+require('../../hooks/testHooks');
+
 test(
     'verify valid login',
     async ({ page, loginPage }) => {
