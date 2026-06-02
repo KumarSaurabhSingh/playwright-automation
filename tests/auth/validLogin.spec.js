@@ -4,6 +4,7 @@ const {
 } = require('../../fixtures/baseFixture');
 
 require('../../hooks/testHooks');
+const environment = require('../../utils/environment');
 
 test(
     'verify valid login',
@@ -12,9 +13,9 @@ test(
         await loginPage.openApplication();
 
         await loginPage.login(
-            'standard_user',
-            'secret_sauce'
-        );
+            environment.username,
+            environment.password
+        )
 
         await expect(page)
             .toHaveURL(/inventory/);

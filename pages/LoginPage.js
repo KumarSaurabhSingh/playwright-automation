@@ -1,4 +1,5 @@
 const BasePage = require('./BasePage');
+const environment = require('../utils/environment');
 
 class LoginPage extends BasePage {
 
@@ -13,11 +14,8 @@ class LoginPage extends BasePage {
         this.loginButton = '#login-button';
     }
 
-    async openApplication() {
-
-        await this.navigate(
-            'https://www.saucedemo.com'
-        );
+    async openApplication(){
+        await this.navigate(environment.baseUrl);
     }
 
     async enterUsername(username) {

@@ -2,6 +2,8 @@ require('dotenv').config();
 
 module.exports = {
 
+
+
   testDir: './tests',
 
   fullyParallel: true,
@@ -35,7 +37,8 @@ module.exports = {
       Once working, move back to process.env.BASE_URL
     */
 
-    baseURL: 'https://www.saucedemo.com',
+    baseURL:
+        process.env.BASE_URL,
 
     browserName: 'chromium',
 
