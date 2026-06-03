@@ -1,3 +1,5 @@
+const logger = require('../utils/logger');
+
 class BasePage {
 
     constructor(page) {
@@ -12,16 +14,26 @@ class BasePage {
         });
     }
 
-    async click(locator) {
+    // async click(locator) {
 
-        await this.page.locator(locator)
-            .waitFor({
-                state: 'visible'
-            });
+    //     await this.page.locator(locator)
+    //         .waitFor({
+    //             state: 'visible'
+    //         });
 
-        await this.page.locator(locator)
-            .click();
-    }
+    //     await this.page.locator(locator)
+    //         .click();
+    // }
+
+    async click(locator){
+
+    logger.info(
+        `Clicking ${locator}`
+    );
+
+    await this.page.locator(locator)
+        .click();
+}
 
     async fill(locator, value) {
 

@@ -7,3 +7,16 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+/config/prod.env
+/config/staging.env
+/config/dev.env
+
+# Logs
+logs/
+
+# Screenshots
+screenshots/
+
+# Reports
+allure-results/
+allure-report/

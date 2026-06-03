@@ -1,27 +1,61 @@
-const {
-    test
-} = require('../fixtures/baseFixture');
+const { test } = require('../fixtures/baseFixture');
+const logger = require('../utils/logger');
 
-test.beforeEach(async () => {
+test.beforeEach(async ({ page }, testInfo) => {
 
-    console.log('Starting Test');
+    logger.info(
+        `STARTING TEST: ${testInfo.title}`
+    );
+
+    testInfo.startTime = Date.now();
 });
 
 test.afterEach(async ({ page }, testInfo) => {
+
+    const executionTime =
+        Date.now() -
+        testInfo.startTime;
 
     if (
         testInfo.status !==
         testInfo.expectedStatus
     ) {
 
-        await page.screenshot({
+        logger.error(
+            `FAILED TEST: ${testInfo.title}`
+        );
 
-            path:
-            `screenshots/failure-${Date.now()}.png`,
+        try {
 
-            fullPage: true
-        });
+            const screenshot = await page.screenshot({
+                fullPage: true
+            });
+
+            await testInfo.attach(
+                'Failure Screenshot',
+                {
+                    body: screenshot,
+                    contentType: 'image/png'
+                }
+            );
+
+        } catch (error) {
+
+            logger.error(
+                `Screenshot capture failed: ${error.message}`
+            );
+        }
     }
 
-    console.log('Test Finished');
+    logger.info(
+        `FINISHED TEST: ${testInfo.title}`
+    );
+
+    logger.info(
+        `STATUS: ${testInfo.status}`
+    );
+
+    logger.info(
+        `EXECUTION TIME: ${executionTime} ms`
+    );
 });

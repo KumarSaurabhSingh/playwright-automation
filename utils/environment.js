@@ -1,6 +1,15 @@
-require('dotenv').config();
+const dotenv = require('dotenv');
 
-const environment = {
+const environment =
+    process.env.TEST_ENV || 'qa';
+
+dotenv.config({
+    path: `./config/${environment}.env`
+});
+
+module.exports = {
+
+    environment,
 
     baseUrl:
         process.env.BASE_URL,
@@ -11,5 +20,3 @@ const environment = {
     password:
         process.env.PASSWORD
 };
-
-module.exports = environment;
